@@ -1,0 +1,45 @@
+{% extends "kusaassite/base.html" %}
+
+{% block title %}TriColVid – Search Engine{% endblock %}
+
+{% load static %}
+
+{% block styles %}{% endblock %}
+
+{% block main %}
+
+<br>
+<br>
+<div id="search-page-for-film">
+    {% for film in film_query %}
+    {% if query in film.title or film.intro %}
+    <p><a class="search-text-link" href="{% url 'colorizationtitle' film.id %}"><strong>{{ film.title }}</strong></a></p>
+    <p>{{ film.intro }}</p>
+    <br>
+    {% endif %}
+    {% endfor %}
+</div>
+<div id="search-page-for-colorvisionissue">
+    {% for colorvisionissue in colorvisionissue_query %}
+    {% if query in colorvisionissue.title or colorvisionissue.issueno or colorvisionissue.introduction or colorvisionissue.commentary_para1 or colorvisionissue.conclusion or colorvisionissue.reference1 or colorvisionissue.reference2 or colorvisionissue.reference3 %}
+    <p><a class="search-text-link" href="{% url 'colorvisionissue' colorvisionissue.id %}"><strong>{{ colorvisionissue.title }} ({{ colorvisionissue.issueno }})</strong></a></p>
+    <p>{{ colorvisionissue.shortintro }}</p>
+    <br>
+    {% endif %}
+    {% endfor %}
+</div>
+<br>
+<br>
+<br>
+
+{% if film_query|length == 0 and colorvisionissue_query|length == 0 %}
+<div id="search-no-results">Your search produced no result(s)</div>
+{% endif %}
+<br>
+<br>
+<br>
+<br>
+<br>
+
+
+{% endblock %}

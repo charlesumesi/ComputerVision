@@ -1,0 +1,114 @@
+{% extends "kusaassite/base.html" %}
+
+{% block title %}TriColVid – Homepage{% endblock %}
+
+{% load static %}
+
+{% block styles %}{% endblock %}
+
+{% block main %}
+<br>
+<br>
+<div>
+    <h3>Video Colorization at Your Fingertips – Well... a Prototype</h3>
+</div>
+<div id="fs">
+    <div id="fs-bw">
+        <img class="img-fluid" alt="Frank Sinatra – black and white" src="{% static 'images/colorization/The_House_I_Live_In_Frame9720.png' %}"/>
+    </div>
+    <div id="fs-colorized">
+        <img class="img-fluid" alt="Frank Sinatra – colorized" src="{% static 'images/colorization/The_House_I_Live_In_Frame9720_colorized3.png' %}"/>
+    </div>
+</div>
+<br>
+<div class="ondemand">
+    <p>We are increasingly getting used to seeing historic films originally made in black and white, subsequently <em>colorized</em>, especially with the emergence of AI. This area of computer programming is still <a class="text-link" href="{% url 'colorvisionhome' %}">experimental</a>. Now my project, <a class="text-link" href="{% url 'about' %}"><strong>TriColVid</strong></a> (I sometimes call it 'TCV'), is currently developing online <em>on-demand</em> colorization for which I present what is very much a prototype.</p>
+    <br>
+    <p>The idea for the web app is that for a film originally made in black and white, you, the viewer, get to choose whether to watch it in its original black and white version or colorize it in just one click! There are still further developments to be done with the app I'm presenting for this, but use of it is free and you don't need to register for an account.</p>
+    <br>
+    <p>Below are some public domain films I've been working with in developing the app.</p>
+</div>
+
+<div id="slots">
+    <div id="slot-1">
+        <a href="{% url 'colorizationtitle' 1 %}">
+            <figure class="film-figure">
+                <img id="slot-1-img" class="img-fluid" src="{% static 'images/colorization/Great_Train_Robbery_Frame20310_reduced.png' %}" alt="The Great Train Robbery gif"/>
+                <figcaption>
+                    <p>The Great Train Robbery (1903)</p>
+                </figcaption>
+            </figure>
+        </a>
+    </div>
+    <!--Accompanying script for #slot-1-img-->
+    <script>
+        $(function() {
+            $("#slot-1-img").hover(
+                function() {
+                    $(this).attr("src", "{% static 'images/colorization/Great_Train_Robbery.gif' %}");
+                },
+                function() {
+                    $(this).attr("src", "{% static 'images/colorization/Great_Train_Robbery_Frame20310_reduced.png' %}");
+                }                         
+            );                  
+        });
+    </script>
+
+
+    <div id="slot-2">
+        <a href="{% url 'colorizationtitle' 2 %}">
+            <figure class="film-figure">
+                <img id="slot-2-img" class="img-fluid" alt="St Louis Blue gif" src="{% static 'images/colorization/St_Louis_Blue_Frame10020_reduced.png' %}"/>
+                <figcaption>
+                    <p>St Louis Blue (1929)</p>
+                </figcaption>
+            </figure>
+        </a>
+    </div>
+    <!--Accompanying script for #slot-2-img-->
+    <script>
+        $(function() {
+            $("#slot-2-img").hover(
+                function() {
+                    $(this).attr("src", "{% static 'images/colorization/St_Louis_Blue.gif' %}");
+                },
+                function() {
+                    $(this).attr("src", "{% static 'images/colorization/St_Louis_Blue_Frame10020_reduced.png' %}");
+                }                         
+            );                  
+        });
+    </script>
+
+
+    <div id="slot-3">
+        <a href="{% url 'colorizationtitle' 3 %}">
+            <figure class="film-figure">
+                <img id="slot-3-img" class="img-fluid" alt="The House I Live In gif" src="{% static 'images/colorization/The_House_I_Live_In_Frame9720_reduced.png' %}"/>
+                <figcaption>
+                    <p>The House I Live In (1945)</p>
+                </figcaption>
+            </figure>
+        </a>
+    </div>
+    <!--Accompanying script for #slot-3-img-->
+    <script>
+        $(function() {
+            $("#slot-3-img").hover(
+                function() {
+                    $(this).attr("src", "{% static 'images/colorization/The_House_I_Live_In.gif' %}");
+                },
+                function() {
+                    $(this).attr("src", "{% static 'images/colorization/The_House_I_Live_In_Frame9720_reduced.png' %}");
+                }                         
+            );                  
+        });
+    </script>
+</div>
+
+
+<br>
+<br>
+<br>
+
+
+{% endblock %}
