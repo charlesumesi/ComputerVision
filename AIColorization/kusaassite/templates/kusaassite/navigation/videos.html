@@ -1,0 +1,28 @@
+{% extends "kusaassite/base.html" %}
+
+{% block title %}TriColVid – Videos{% endblock %}
+
+{% load static %}
+
+{% block styles %}{% endblock %}
+
+{% block main %}
+
+<br>
+<br>
+<div><p><h3>TriColVid Videos</h3></p></div>
+<br>
+<div id="video-summaries-container">
+    <p>Currently, I only have three videos in the database, but hope to add more (bearing in mind that videos occupy a lot of computer space!).</p>
+    <br>
+    <p>Due to the nature of what I'm doing with the videos, I can only use and offer public domain films, so don't expect "Casablanca" on this site anytime soon!</p>
+    <br>
+    {% for film in films %}
+    <p><a class="text-link" href="{% url 'colorizationtitle' film.id %}">{{ film.title }}</a></p>
+    {% endfor %}
+</div>
+<br>
+<br>
+<br>
+
+{% endblock %}

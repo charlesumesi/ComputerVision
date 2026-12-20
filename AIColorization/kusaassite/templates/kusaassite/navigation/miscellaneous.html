@@ -1,0 +1,31 @@
+{% extends "kusaassite/base.html" %}
+
+{% block title %}TriColVid – Miscellaneous{% endblock %}
+
+{% load static %}
+
+{% block styles %}{% endblock %}
+
+{% block main %}
+
+<br>
+<br>
+<div><p><h3>Miscellaneous – Other Stuff!</h3></p></div>
+<br>
+<div>
+  <p>As a Python developer, AI colorization isn't the only thing I've done! Other things range from software coaching to data science to computer vision to web development (like this site), and I've even made and edited short videos, and done some animation (using Maya and Animate (formerly known as Flash)). (I made the TriColVid logo with Animate; you can see it animated in my showreel.)</p>
+  <br>
+  <p>>I'm also an educator: a college assessor and moderator of coding-related courses and a college lecturer in physics (there is a strong  overlap between color physics and colorization, which TriColVid also explores). You can see my <a class="text-link" href="https://www.linkedin.com/in/charles-umesi-minstp-76080673/">profile</a>></p>
+  <br>
+  <p>Below is the showreel of some of my work from <a class="text-link" href="https://github.com/charlesumesi/ComputerVision/tree/main">various projects</a>. The showreel consists of footage from me and others I've done work on.</p>
+  <video class="img-fluid" width="640" height="480" controls poster="{% static 'images/tricolvid_logo4showreel_poster.png' %}">
+    <source src="{% static 'images/myshowreel_withtext_track.mp4'  %}" type="video/mp4">
+  </video>
+
+</div>
+<br>
+<br>
+<br>
+
+
+{% endblock %}
