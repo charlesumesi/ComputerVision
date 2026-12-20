@@ -1,1 +1,56 @@
+{% extends "kusaassite/base.html" %}
 
+{% block title %}TriColVid – {{ film.title }}{% endblock %}
+
+{% load static %}
+
+{% block styles %}
+<link rel="stylesheet" type="text/css" href="../..{% static 'css/alpha.css' %}">
+{% endblock %}
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+{% block main %}
+
+<br>
+<br>
+<div class="film-flex2">
+  <h3>{{ film.title }}</h3>
+  {% with film.file as file %}
+  {% with film.still as still %}
+  <video class="img-fluid" width="640" height="480" controls poster="{% static still %}">
+    <source src="{% static file %}" type="video/mp4">
+  </video>
+  {% endwith %}
+  {% endwith %}
+  <p>{{ film.intro }}</p>
+</div>
+
+<div>
+  <form id="c-video-form" action ="{% url 'colorizationprogress' %}" method='POST'>
+      {% csrf_token %}
+      <p><strong>Colorize clip</strong> (maximum, 20 seconds (to be increased in the upgrade))</p>
+      <p>(Note that colorization of even a few seconds of video can take several minutes, so do be patient—a progress bar will appear.)</p>
+      <!--The hidden input-->
+      <input type="hidden" id="session-id" value="{{ request.session.session_key }}" name="session_id">
+      <input type="hidden" id="title-f" value="{{ film.title_f }}" name="title_f">
+      <!--input type="text" and submit button-->
+      <label for="start" id="start-label">Start (in seconds, number only)</label>
+      <input id="start" type="text" name="start" required />
+      <br></br>
+      <label for="end" id="end-label">End (in seconds, number only)</label>
+      <input id="end" type="text" name="end" required />
+      <br>
+      <p><a class="text-link" href="https://www.inchcalculator.com/time-to-seconds-calculator/">Converting to seconds?</a></p>
+      <button id="colorize-button" type="submit">Colorize clip</button>
+      <div>(Before hitting colorize, the page must either be refreshed or not playing/played/paused the video.)</div>
+  </form>
+</div>
+<br>
+<br>
+<br>
+
+
+
+{% endblock %}

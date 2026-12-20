@@ -1,0 +1,56 @@
+{% extends "kusaassite/base.html" %}
+
+{% block title %}TriColVid – Colorization Progress{% endblock %}
+
+{% load static %}
+
+{% block styles %} {% endblock %}
+
+
+
+{% block main %}
+
+
+<br>
+<br>
+<div class="text-center" style="font-size: 17px">
+	<div id="progress-bar-message">
+	</div>
+</div>
+<div class='progress-wrapper' style="padding-top: 10px;">
+  <div id='progress-bar' class='progress-bar progress-bar-striped' role='progressbar' style="height:30px; width: 0%; border-radius: 5px">&nbsp;</div>
+</div>
+<div id="celery-result">
+</div>
+<div id="download-container">
+	<div id="color-download">Almost finished! Click the "Collect processed video" button below to finish and collect.</div>
+	<div id="color2-download">(After clicking, it may be several moments before the download starts, so click only once.)</div>
+	<form id="c-video-form" action ="{% url 'colorizeddownload' %}" method='POST'>
+			{% csrf_token %}
+			<!--The hidden input-->
+			<input type="hidden" id="collect-id" value="{{ request.session.session_key }}" name="collect_id">
+			<!--input type="text" and submit button-->
+			<button id="download" type="submit">Collect processed video</button>
+	</form>
+</div>
+<br>
+<br>
+<br>
+
+
+
+{% if task_id %}
+<script type="text/javascript">
+	document.getElementById('download-container').style.display = "none";
+	// Progress Bar (JQuery)
+	$(function () {
+		var progressUrl = "{% url 'celery_progress:task_status' task_id %}";
+		CeleryProgressBar.initProgressBar(progressUrl, options)
+	});
+</script>
+
+
+{% endif %}
+
+
+{% endblock %}
