@@ -1,0 +1,1 @@
+This folder contains the files from training. The actual trained neural network (or "AI model") is "pefc_trained_net_genModel2.weights.h5". It is a GAN and was trained on 10000 images. You can read the research at https://colab.research.google.com/drive/1fdud3KleT0rdT8odKu7mBJNARhSqV0dC?usp=sharing (You will need a Google account to view it.)
